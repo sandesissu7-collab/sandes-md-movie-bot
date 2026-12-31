@@ -3,7 +3,7 @@ const axios = require("axios");
 const sharp = require("sharp");
 const config = require("../config");
 const { input, get } = require("../lib/database");
-const { generateForwardMessageContent, generateWAMessageFromContent } = require("baileys");
+const { generateForwardMessageContent, generateWAMessageFromContent } = require("@whiskeysockets/baileys");
 
 
 function installFastForward(conn) {
