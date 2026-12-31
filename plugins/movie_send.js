@@ -3,7 +3,7 @@ const axios = require("axios");
 const sharp = require("sharp");
 const config = require("../config");
 const { input, get } = require("../lib/database");
-const { generateForwardMessageContent, generateWAMessageFromContent } = require("@whiskeysockets/baileys");
+const { generateForwardMessageContent, generateWAMessageFromContent } = require("baileys");
 
 
 function installFastForward(conn) {
@@ -61,10 +61,10 @@ const BULK_BATCH = 3;
 const SCHEDULE_WINDOW_MIN = 3;
 const toMinutes = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + m; };
 
-const UPLOAD_BUDGET_MS = 30 * 60 * 1000;     
+const UPLOAD_BUDGET_MS = 30 * 60 * 1000;
 const UPLOAD_TURN_MAX_MS = UPLOAD_BUDGET_MS + 5 * 60 * 1000;
 const FANOUT = Math.max(1, Math.min(6, parseInt(process.env.MV_FANOUT || "3", 10) || 3));
-const GROUP_TIMEOUT_MS = 90 * 1000;          
+const GROUP_TIMEOUT_MS = 90 * 1000;
 
 const QUOTA_KEY = "MV_USER_QUOTA";
 const MOVIE_LIMIT = 5;
@@ -132,6 +132,7 @@ async function sendToAll(conn, targets, payload, getBufPayload) {
         console.log(`MV first url send fail → ${firstJid}:`, e?.message || e);
         try {
             const buf = await getBufPayload();
+            if (!buf || !buf.document) throw new Error("buffer payload invalid");
             master = await withUploadTurn(() => withTimeout(conn.sendMessage(firstJid, buf), UPLOAD_BUDGET_MS, "upload"));
         } catch (e2) {
             console.log(`MV first buffer send fail → ${firstJid}:`, e2?.message || e2);
@@ -144,10 +145,18 @@ async function sendToAll(conn, targets, payload, getBufPayload) {
     const fullSend = async (jid) => {
         try {
             await withUploadTurn(() => withTimeout(conn.sendMessage(jid, payload), UPLOAD_BUDGET_MS, "upload"));
+            return true;
         } catch (e) {
             console.log(`MV url send fail → ${jid}:`, e?.message || e);
-            const buf = await getBufPayload();
-            await withUploadTurn(() => withTimeout(conn.sendMessage(jid, buf), UPLOAD_BUDGET_MS, "upload"));
+            try {
+                const buf = await getBufPayload();
+                if (!buf || !buf.document) throw new Error("buffer payload invalid");
+                await withUploadTurn(() => withTimeout(conn.sendMessage(jid, buf), UPLOAD_BUDGET_MS, "upload"));
+                return true;
+            } catch (e2) {
+                console.log(`MV buffer send fail → ${jid}:`, e2?.message || e2);
+                return false;
+            }
         }
     };
 
@@ -162,18 +171,15 @@ async function sendToAll(conn, targets, payload, getBufPayload) {
                         conn.sendMessage(jid, { forward: master }, { mediaUploadTimeoutMs: 10 * 60 * 1000 }),
                         GROUP_TIMEOUT_MS, "forward"
                     );
+                    results.push({ jid, ok: true });
                 } else {
-                    await fullSend(jid);
+                    const ok = await fullSend(jid);
+                    results.push({ jid, ok, error: ok ? undefined : new Error("full send failed") });
                 }
-                results.push({ jid, ok: true });
             } catch (e) {
                 console.log(`MV forward fail → ${jid}, full send instead:`, e?.message || e);
-                try {
-                    await fullSend(jid);
-                    results.push({ jid, ok: true });
-                } catch (e2) {
-                    results.push({ jid, ok: false, error: e2 });
-                }
+                const ok = await fullSend(jid);
+                results.push({ jid, ok, error: ok ? undefined : new Error("fallback failed") });
             }
             await delay(jitter(100, 300));
         }
@@ -2292,76 +2298,8 @@ async function dispatch(conn, from, src, label, getData, requester, isSeries = f
         const link = pickSafeLink(links);
         if (!link) throw new Error("No safe download link under 2GB");
 
-        const [fileUrl, thumb] = await Promise.all([
-            getFileUrl(src, link),
-            getThumb(info.poster).catch(() => null),
-        ]);
-        if (!isUrl(fileUrl)) throw new Error("Failed to fetch direct link");
-        tlog("file url resolved");
-
-        const { ext, mimetype } = fileMeta(fileUrl);
-        const reqJid = requester ? (requester.includes("@") ? requester : `${requester.replace(/\D/g, "")}@s.whatsapp.net`) : null;
-        const reqTag = reqJid ? `@${reqJid.split("@")[0]}` : "N/A";
-        const fileCaption = `*╭──────────────────────*\n*┃* 🦋 \`TITLE\` : *${label}*\n*┃* 🎥 \`QUALITY\` : ${link.quality}\n*┃* 🙋 \`REQUESTED BY\` : ${reqTag}\n*╰──────────────────────*\n\n${getFooter()}`;
-
-        const payload = {
-            document: { url: fileUrl }, mimetype,
-            fileName: `🔥 ${label} - ${link.quality}.${ext}`,
-            jpegThumbnail: thumb, caption: fileCaption,
-            mentions: reqJid ? [reqJid] : [],
-        };
-
-        const detailsRes = await Promise.allSettled(
-            targets.map((jid) => sendDetails(conn, jid, info))
-        );
-        detailsRes.forEach((r, i) => {
-            if (r.status === "rejected") console.log(`MV details fail → ${targets[i]}:`, r.reason?.message || r.reason);
-        });
-        tlog("details sent to all");
-
-        let cachedBufPayload = null;
-        const getBufPayload = async () => {
-            if (cachedBufPayload) return cachedBufPayload;
-            const dlRes = await axios.get(fileUrl, { responseType: "arraybuffer", timeout: 120000 });
-            cachedBufPayload = {
-                document: Buffer.from(dlRes.data),
-                mimetype,
-                fileName: `🔥 ${label} - ${link.quality}.${ext}`,
-                jpegThumbnail: thumb,
-                caption: fileCaption,
-                mentions: reqJid ? [reqJid] : [],
-            };
-            return cachedBufPayload;
-        };
-
-        const results = await sendToAll(conn, targets, payload, getBufPayload);
-        tlog("file delivery done");
-
-        const okJids = results.filter((r) => r.ok).map((r) => r.jid);
-        const failedJids = results.filter((r) => !r.ok).map((r) => r.jid);
-        if (!okJids.length) return conn.sendMessage(from, { text: `❌ Upload failed for all groups.` });
-
-        Promise.allSettled(requestJids.map((rjid) => conn.sendMessage(rjid, {
-            text: `📨 *NEW REQUEST*\n\n🎬 ${label}\n🎥 ${link.quality}\n🙋 ${reqTag}\n\n${getFooter()}`,
-            mentions: reqJid ? [reqJid] : [],
-        }).catch(() => {})));
-
-        if (requester && !isOwnerJid(requester)) await addUsage(requester, 1);
-
-        const failLine = failedJids.length
-            ? `\n❌ Failed groups: ${failedJids.map((j) => `\`${j}\``).join(", ")}`
-            : "";
-        return conn.sendMessage(from, { text: `📨 *SEND REPORT*\n\n🎬 ${label} (${link.quality})\n🙋 ${reqTag}\n✅ Sent: ${okJids.length}/${targets.length}${failLine}\n\n${getFooter()}` });
-    } catch (e) {
-        return conn.sendMessage(from, { text: `❌ Error: ${e.message}` });
-    }
-}
-
-// ---- send to all: එක upload + bot එකේ turn lock + forward fan-out ----
-// පළමු group එකට upload එක එක පාරයි (withUploadTurn).
-// ඉතිරි groups forward කරනවා, FANOUT (3) ක් parallel, per-group timeout.
-// forward fail වුණොත් විතරයි full send.
-async function sendToAll(conn, targets, payload, getBufPayload) {
+        const [fileUrl, thumb] = await Promise.all
+        async function sendToAll(conn, targets, payload, getBufPayload) {
     const results = [];
     if (!targets.length) return results;
 
@@ -2373,6 +2311,7 @@ async function sendToAll(conn, targets, payload, getBufPayload) {
         console.log(`MV first url send fail → ${firstJid}:`, e?.message || e);
         try {
             const buf = await getBufPayload();
+            if (!buf || !buf.document) throw new Error("buffer payload invalid");
             master = await withUploadTurn(() => withTimeout(conn.sendMessage(firstJid, buf), UPLOAD_BUDGET_MS, "upload"));
         } catch (e2) {
             console.log(`MV first buffer send fail → ${firstJid}:`, e2?.message || e2);
@@ -2385,10 +2324,18 @@ async function sendToAll(conn, targets, payload, getBufPayload) {
     const fullSend = async (jid) => {
         try {
             await withUploadTurn(() => withTimeout(conn.sendMessage(jid, payload), UPLOAD_BUDGET_MS, "upload"));
+            return true;
         } catch (e) {
             console.log(`MV url send fail → ${jid}:`, e?.message || e);
-            const buf = await getBufPayload();
-            await withUploadTurn(() => withTimeout(conn.sendMessage(jid, buf), UPLOAD_BUDGET_MS, "upload"));
+            try {
+                const buf = await getBufPayload();
+                if (!buf || !buf.document) throw new Error("buffer payload invalid");
+                await withUploadTurn(() => withTimeout(conn.sendMessage(jid, buf), UPLOAD_BUDGET_MS, "upload"));
+                return true;
+            } catch (e2) {
+                console.log(`MV buffer send fail → ${jid}:`, e2?.message || e2);
+                return false;
+            }
         }
     };
 
@@ -2403,18 +2350,15 @@ async function sendToAll(conn, targets, payload, getBufPayload) {
                         conn.sendMessage(jid, { forward: master }, { mediaUploadTimeoutMs: 10 * 60 * 1000 }),
                         GROUP_TIMEOUT_MS, "forward"
                     );
+                    results.push({ jid, ok: true });
                 } else {
-                    await fullSend(jid);
+                    const ok = await fullSend(jid);
+                    results.push({ jid, ok, error: ok ? undefined : new Error("full send failed") });
                 }
-                results.push({ jid, ok: true });
             } catch (e) {
                 console.log(`MV forward fail → ${jid}, full send instead:`, e?.message || e);
-                try {
-                    await fullSend(jid);
-                    results.push({ jid, ok: true });
-                } catch (e2) {
-                    results.push({ jid, ok: false, error: e2 });
-                }
+                const ok = await fullSend(jid);
+                results.push({ jid, ok, error: ok ? undefined : new Error("fallback failed") });
             }
             await delay(jitter(100, 300));
         }
