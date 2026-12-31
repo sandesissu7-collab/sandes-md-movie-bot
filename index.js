@@ -7,7 +7,7 @@ const {
     fetchLatestBaileysVersion,
     jidNormalizedUser,
     getContentType,
-    Browsers,
+    Browsers, 
     makeInMemoryStore,
     makeCacheableSignalKeyStore,
     downloadContentFromMessage,
