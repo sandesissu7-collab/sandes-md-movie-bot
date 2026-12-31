@@ -6,7 +6,7 @@ function convertToBool(text, fault = 'true') {
 }
 
 module.exports = {
-SESSION_ID: process.env.SESSION_ID || "itR0BAzK#zHSRj43M-rUdIevE-1m1wdf1DgpyqueZuu7xBTwjdaI",
-ALIVE_IMG : process.env.ALIVE_IMG || "https://upld.zone.id/uploads/d4i0x5iq/v3-logo.webp",
+SESSION_ID: process.env.SESSION_ID || "CgA1DIyS#1Rj09jlk9FBbRoSGxecyk0R82ebegJupWkA9FVKINDY",
+ALIVE_IMG : process.env.ALIVE_IMG || "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png",
 AUTO_READ_STATUS: process.env.AUTO_READ_STATUS || "true",  
 };
