@@ -149,9 +149,7 @@ async (conn, mek, m, { from, pushname }) => {
     }
 })
 
-/* ============================================================
-   🎬 MENU COMMAND — SANDES MOVIE MD (ALL COMMANDS)
-============================================================ */
+
 cmd({
     pattern: "menu",
     desc: "Movie bot menu with all commands",
@@ -187,13 +185,12 @@ async (conn, mek, m, { from, pushname }) => {
 🔧 04 |❯❯ 🛠️ TOOLS MENU
 
 🌐 *Web:* sandes-md.zone.id
-📂 *Github:* https://github.com/teach-sandes/SANDES-MD-V3-NEW
 
 *⏤ ͟͞ ❮❮ SANDES MOVIE MD BY MR.SANDES ツ ❯❯ ⏤ ヤ*`
 
         const menuBuffer = await (async () => {
             try {
-                const res = await axios.get("https://database.ominisave.store/image/OMINISAVE_1797106811504_VRQJUD.png", { responseType: "arraybuffer" })
+                const res = await axios.get("https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png", { responseType: "arraybuffer" })
                 return await sharp(res.data)
                     .resize(2560, 1440, {
                         fit: "cover",
@@ -207,7 +204,7 @@ async (conn, mek, m, { from, pushname }) => {
         })()
 
         const sentMenu = await conn.sendMessage(from, {
-            image: menuBuffer ? menuBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1797106811504_VRQJUD.png" },
+            image: menuBuffer ? menuBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png" },
             caption: menuText,
             headerType: 4
         }, { quoted: mek })
@@ -228,7 +225,7 @@ async (conn, mek, m, { from, pushname }) => {
                 await conn.sendMessage(fromUser, { react: { text: "🎬", key: msg.key } })
                 await conn.sendPresenceUpdate('composing', fromUser)
 
-                const IMG = menuImageBuffer ? menuImageBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1797106811504_VRQJUD.png" }
+                const IMG = menuImageBuffer ? menuImageBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png" }
 
                 if (text === "1" || text === "01") {
                     return conn.sendMessage(fromUser, {
