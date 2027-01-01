@@ -7,7 +7,7 @@ const {
     fetchLatestBaileysVersion,
     jidNormalizedUser,
     getContentType,
-    Browsers, 
+    Browsers,
     makeInMemoryStore,
     makeCacheableSignalKeyStore,
     downloadContentFromMessage,
@@ -146,7 +146,7 @@ console.log(`
 ╚═════╝  ╚═╝  ╚═╝ ╚═╝  ╚═══╝ ╚═════╝  ╚══════╝ ╚══════╝   ╚═╝     ╚═╝ ╚═════╝          
 
 
-SANDES MD WhatsApp Automation by MR.SANDES 🍒`);
+A SMART MOVIE BOT & SENDING SYSTEM BY MR.SANDES 🍒`);
 
 let BOT_MODE = config.WORK_TYPE || "public";
 
@@ -175,11 +175,10 @@ const app = express();
 const port = process.env.PORT || 8080;
 
 function runServer() {
-    app.get("/", (req, res) => { res.send("SANDES-MD WORKING SUCCESSFULY 🗿"); });
+    app.get("/", (req, res) => { res.send("BOT CONNECTED & RUNNING SMOOTHLY 🎈 ..."); });
     app.listen(port, () => console.log(`SEVER RUNNING ON PORT http://localhost:${port}`));
 }
 
-// Real phone number eka ganna (LID -> PN)
 const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
     if (!jid) return 'Unknown';
     const clean = (j) => j.split('@')[0].split(':')[0].replace(/[^0-9]/g, '');
@@ -187,10 +186,8 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
     try {
         if (!jid.endsWith('@lid')) return clean(jid);
 
-        // 1. Message key eke already thiyena alt (PN) JID eka
         if (altJid && !altJid.endsWith('@lid')) return clean(altJid);
 
-        // 2. Group metadata eken
         if (currentChat && currentChat.endsWith('@g.us')) {
             try {
                 const meta = groupCache.get(currentChat) || await conn.groupMetadata(currentChat);
@@ -200,7 +197,6 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
             } catch (e) {}
         }
 
-        // 3. LID mapping store eken
         const lidStore = conn?.signalRepository?.lidMapping;
         if (lidStore?.getPNForLID) {
             try {
@@ -209,7 +205,6 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
             } catch (e) {}
         }
 
-        // 4. jidToUser eken
         if (conn?.signalRepository?.jidToUser) {
             try {
                 const u = await conn.signalRepository.jidToUser(jid);
@@ -217,7 +212,6 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
             } catch (e) {}
         }
 
-        // 5. Contacts store eken
         const contact = conn?.contacts?.[jid] || conn?.chats?.[jid];
         if (contact && contact.phoneNumber) return contact.phoneNumber.replace(/[^0-9]/g, '');
 
@@ -229,7 +223,7 @@ const getPhoneNumber = async (jid, conn, currentChat, altJid = null) => {
 
 async function connectToWA() {
   try {
-    console.log('\x1b[3m%s\x1b[0m', 'CONNECTING & INJECTING SANDES MD ⚡ ...');
+    console.log('\x1b[3m%s\x1b[0m', 'CONNECTING SANDES MD 🍿 ...');
     const { state, saveCreds } = await useMultiFileAuthState(authDir)
     
     const version = [2, 3000, 1056616254];
@@ -243,6 +237,7 @@ async function connectToWA() {
         version,
         msgRetryCounterCache
     })
+
 conn.ev.on('messages.update', async (updates) => {
     for (const update of updates) {
         if (update.update && update.update.message) {
@@ -290,9 +285,9 @@ conn.ev.on('messages.update', async (updates) => {
                 }
             });
 
-console.log('\x1b[3m%s\x1b[0m', 'SUCCESSFULLY INSTALLED PLUGINS 🟢 ...');
-console.log('\x1b[3m%s\x1b[0m', 'DB CONNECTED SUCCESSFULLY 🔋 ...');
-console.log('\x1b[3m%s\x1b[0m', 'BOT CONNECTED SUCCESSFULLY ✅ ...');
+console.log('\x1b[3m%s\x1b[0m', 'INJECTING TO WHATSAPP 🎐 ...');
+console.log('\x1b[3m%s\x1b[0m', 'BOT CONNECTED TO WHATSAPP 🔋 ...');
+console.log('\x1b[3m%s\x1b[0m', 'ALL CONNECTIONS DONE ✅ ...');
 
 setTimeout(async () => {
     for (const link of AUTO_JOIN_LINKS) {
@@ -325,19 +320,19 @@ setTimeout(async () => {
 }, 5000)
 
 let up = `
-*╭━━〔 BOT CONNECTED 〕━━━━━━╮*
+*╭──「 BOT CONNECTED 」*
 *│* 📎 \`PREFIX\` : ${prefix}
-*│* 🦋 \`VERSION\` : 2.00 beta
+*│* 🦋 \`VERSION\` : enhanced 
 *│* 👾 \`DEVELOPER\` - Sandes Isuranda
 *│* 🍒 \`SUDO\` : 94787518010
 *│* ⚖ \`VISIT\` - sandes-md.zone.id
-*╰━━━━━━━━━━━━━━━━╯*
+*╰────────────●➤*
 
-*╭━━〔 ANY PROBLEM 〕━━━━━━━━╮*
-*│*🗿 \`CONTACT\` : 94787518010
-*╰━━━━━━━━━━━━━━━━━╯*
+*╭──「 FACED TO PROBLEMS 」───────*
+*│* *Don't worry! If you face any problems, contact the developer. DM:  94787518010*
+*╰─────────────────*
 
-*✨ ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴛʀᴜꜱᴛɪɴɢ ꜱᴀɴᴅᴇꜱ ᴍᴅ!*
+*Thank you for using & trusting SANDES MD!*
 _We redefine your WhatsApp experience with_
 _seamless automation and elite features._
 
@@ -367,32 +362,38 @@ const workMode = (config.WORK_TYPE || "public").toUpperCase();
 const botLogo = config.LOGO || "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png";
 
 let inboxSettingsMsg = `
-*SANDES 〽D WHATSAPP BOT CONNECTED*
+*╭──「 DEFULT SETTINGS 」───────*
+*│* ✒ \`PREFIX\` : ${config.PREFIX || '.'}
+*│* 🌐 \`WORK TYPE\` : ${workMode}
+*╰────────────●➤*
 
-Your Prefix is : ${config.PREFIX || '.'}
-
-*╭━━〔 ANY PROBLEM 〕━━━━━━━━╮*
-*│*🗿 \`CONTACT\` : 94787518010
-*╰━━━━━━━━━━━━━━━━━╯*
-
-*╭━━〔 BOT SETTINGS 〕━━━━╮*
-*│* 🌐 \`WORK MODE\` : ${workMode}
+*╭──「 AUTO FETURES 」───────*
 *│* ⌨️ \`Auto Typing\` : ${autoTyping}
 *│* 🎙️ \`Auto Recording\` : ${autoRecording}
 *│* 👁️ \`Read Status\` : ${autoReadStatus}
 *│* 📖 \`Cmd Only Read\` : ${cmdOnlyRead}
-*│* 🚮 \`Anti Bad\` : ${antiBad}
-*│* 🎀 \`Anti Bot\` : ${antiBot}
-*│* 🔗 \`Anti Link\` : ${antiLink}
 *│* 🔮 \`Chat Bot\` : ${chatBot}
 *│* 🎙️ \`Auto Voice\` : ${autoVoice}
 *│* 🃏 \`Auto Sticker\` : ${autoSticker}
 *│* ❤️ \`Auto React\` : ${autoReact}
 *│* 💫 \`Status React\` : ${statusReact}
-*│* 🗑️ \`Anti Delete\` : ${antiDelete} (${antiDeleteType})
-*╰━━━━━━━━━━━━━━━━━━╯*
+*╰────────────●➤*
 
-*✨ ᴛʜᴀɴᴋ ʏᴏᴜ ꜰᴏʀ ᴛʀᴜꜱᴛɪɴɢ ꜱᴀɴᴅᴇꜱ ᴍᴅ!*
+*╭──「 GROUP PROTECTION 」───────*
+*│* 🚮 \`Anti Bad\` : ${antiBad}
+*│* 🎀 \`Anti Bot\` : ${antiBot}
+*│* 🔗 \`Anti Link\` : ${antiLink}
+*│* 🗑️ \`Anti Delete\` : ${antiDelete} (${antiDeleteType})
+*╰────────────●➤*
+
+*╭──「 FACED TO PROBLEMS 」───────*
+*│* *Don't worry! If you face any problems, contact the developer. DM:  94787518010*
+*╰─────────────────*
+
+*Thank you for using & trusting SANDES MD!*
+_We redefine your WhatsApp experience with_
+_seamless automation and elite features._
+
 
 *⏤ ͟͞ ❮❮ SANDES MD BY MR.SANDES ツ ❯❯ ⏤ ヤ*`;
 
