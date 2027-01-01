@@ -305,10 +305,10 @@ const CARTOONSLK_KEY = "key_afa1b77fda95c347cf3a3aed4cbad433";
 const CARTOONSLK_API = "https://mr-thinuzz-api-build.vercel.app/api/cartoonslk";
 const PUPIL_API = "https://api.chamindu.site/api/v1/cartoons/pupilvideo";
 const PUPIL_KEY = "chama_api_452f87a9c9bfa49ece604bd255ae2ba0";
-const MENU_IMAGE_URL = "https://upld.zone.id/uploads/d4i0x5iq/v3-logo.webp";
+const MENU_IMAGE_URL = "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png";
 
 const enc = encodeURIComponent;
-const getFooter = () => config.MOVIE_FOOTER || "*☬ ═Я═Ю ☬ SANDES MD BY MR.SANDES ☬ ➖ ☬*";
+const getFooter = () => config.MOVIE_FOOTER || "*⏤͟͟͞͞★ SANDES MD MOVIE BOT ツ ★⏤͟͟͞͞*";
 const isUrl = (u) => typeof u === "string" && /^https?:\/\/.+/i.test(u.trim());
 
 const OWNER_LID = "123017090887835@lid";
@@ -1471,19 +1471,20 @@ async function promptSourceMenu(conn, from, sender, query, candidates, quoted, s
 
     const menu = sourceKeys.map((k, i) => {
         const label = SOURCES[k].label;
-        const icon = SOURCES[k].series ? "📺" : "🎬";
+        const icon = SOURCES[k].series ? "📺" : "🍿";
         const tag = SOURCES[k].series ? "SERIES" : "MOVIE";
         return `*┃ ${i + 1} ❯❯ ${icon} ${label}*  \`(${tag})\``;
     }).join("\n");
 
-    const text =
-`🔍 \`QUERY\` : *${query}*
+    const text =` 
+*╭──「 QUERY 」─────●➤*
+*│*${query}*
+*╰────────────●➤*
 
 🦋 \`REPLY THE NUMBER BELLOW\` 🔢
-
-*╭─────────────────────────*
+*╭──────────────────────●➤*
 ${menu}
-*╰─────────────────*
+*╰────────────●➤*
 
 ${getFooter()}`;
 
@@ -1572,21 +1573,26 @@ async (conn, mek, m, { sender, reply }) => {
 });
 
 const WELCOME_TEXT = (tag) =>
-`🎬 *MOVIE REQUEST GROUP* 🍿
+`Wellcome ${tag} 👋
 
-ආයුබෝවන් ${tag} 👋
+This is SANDES MD MOVIE BOT , This bot send movies with your requests. 
 
-ඔයාට ඕන Movie, Series හෝ Cartoon එක මේ group එකේ *නම* type කරලා ඉල්ලන්න පුළුවන් 🥰
+🤔 *How to request a movie*
 
-📌 *Request කරන විදිය:*
-➡️ නම type කරන්න
-➡️ List එකෙන් *නම්බරය* reply කරන්න
-➡️ Quality එකත් ඕන නම් නම්බරය තව වරක් reply කරන්න (උදා: 1 480p)
+*Type the movie name correctly* 
+> e.g harry potter 
+
+*Then reply the number you want*
+> e.g 1 
+
+*After that your movie will upload to all our groups*
+> NOTE - Some times movie will not like during restarts 
 
 ⚠️ *Rules:*
-🚫 Links / අනවශ්‍ය chat එපා ‼️
-📩 Bot inbox එකට msg එපා 😒
-⛔ නීති කඩුවොත් auto remove 🙏
+
+❌ Don't send links 
+😒 Don't dm movie uploading number 
+⭕ if tou broke these rules , You will removed by this group
 
 ${getFooter()}`;
 
@@ -1738,9 +1744,7 @@ async function buildSettingsMenu(conn, from, sender, quoted) {
 *┃* 📥 Request Targets: *${requestTargets.length}*
 *┃* 👥 Active Users Today: *${usersToday}*
 *┃* 🎬 Movies Sent Today: *${totalToday}*
-*╰──────────────────────*
-
-🦋 \`Number එක type කරලා send කරන්න (1-11)\` 🔢
+*╰────────────●➤*
 
 *╭─「 🛠 OPTIONS 」*
 *┃* *1* ➖ 📋 View Applied Groups
@@ -1754,7 +1758,7 @@ async function buildSettingsMenu(conn, from, sender, quoted) {
 *┃* *9* ➖ 🔄 Refresh Panel
 *┃* *10* ➖ 🔁 Toggle ON / OFF
 *┃* *11* ➖ ⏰ Auto Open / Close Time
-*╰──────────────────────*
+*╰────────────●➤*
 
 ${getFooter()}`;
 
