@@ -8,9 +8,6 @@ const axios = require('axios')
 const ffmpegPath = require('ffmpeg-static')
 const sharp = require("sharp")
 
-/* ============================================================
-   🎬 ALIVE COMMAND — MOVIE THEME
-============================================================ */
 cmd({
     pattern: "alive",
     desc: "Movie bot alive check with voice & text",
@@ -153,11 +150,11 @@ async (conn, mek, m, { from, pushname }) => {
 })
 
 /* ============================================================
-   🎬 MENU COMMAND — MOVIE ONLY
+   🎬 MENU COMMAND — SANDES MOVIE MD (ALL COMMANDS)
 ============================================================ */
 cmd({
     pattern: "menu",
-    desc: "Movie bot menu",
+    desc: "Movie bot menu with all commands",
     react: "🎬",
     category: "main",
     filename: __filename
@@ -170,65 +167,33 @@ async (conn, mek, m, { from, pushname }) => {
         let menuText =
 `🎬 *HELLO ${pushname}* 🍿
 
-✨ *SANDES MD MOVIE  NEXT GEN'Z MOVIE BOT* 🔥
+✨ *SANDES MOVIE MD — V4 NEXT GEN'Z MOVIE BOT* 🔥
 
-*╭───「  BOT INFORMATION  」*
+*╭───「 🎥 BOT INFORMATION 」*
 *│* 👤 \`USER\`     : *${pushname}*
 *│* ⏰ \`UPTIME\`   : *${runtime(process.uptime())}*
-*│* ⚡ \`VERSION\`  : *SANDES MOVIE V4.0*
+*│* ⚡ \`VERSION\`  : *MOVIE-BOT*
 *│* 💾 \`RAM USAGE\`: *${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)}MB / ${(os.totalmem() / 1024 / 1024).toFixed(2)}MB*
 *│* 👨‍💻 \`OWNER\`   : *MR.SANDES* 🍒
-*│* 📦 \`COMMANDS\` : *09 MOVIE CMD*
+*│* 📦 \`COMMANDS\` : *65+ MOVIE & TOOLS CMD*
 *│* 🟢 \`MODE\`     : *${config.WORK_TYPE}*
 *╰─────────────●➤*
 
-*╭───「 AVAILABLE COMMANDS 」*
-*│*  🎥 Command - .cinesub
-*│*  🛠️ Usage - Cinesubz movies
-*│*  🎥 Command - .sinhalasub
-*│*  🛠️ Usage - Sinhalasub.lk movies
-*│*  🎥 Command - .films360
-*│*  🛠️ Usage - Films360 movies
-*│*  🎥 Command - .films360tv
-*│*  🛠️ Usage - Films360 TV shows
-*│*  🎥 Command - .moviebox
-*│*  🛠️ Usage - Moviebox movies
-*│*  🎥 Command - .baiscope
-*│*  🛠️ Usage - Baiscope.lk movies
-*│*  🎥 Command - .cinetv
-*│*  🛠️ Usage - Cinesubz TV shows
-*│*  🎥 Command - .animeheaven
-*│*  🛠️ Usage - Animeheaven anime
-*│*  🎥 Command - .viki
-*│*  🛠️ Usage - Viki movies
-*│*  🎥 Command - .pupilvideo
-*│*  🛠️ Usage - Pupilvideo cartoons
-*│*  🎥 Command - .cartoonslk
-*│*  🛠️ Usage - Cartoons.lk cartoons
-*│*  🎥 Command - .lankasubz
-*│*  🛠️ Usage - Lankasubz movies
-*│*  🎥 Command - .sinhalacartoons
-*│*  🛠️ Usage - Sinhala Cartoons
-*│*  🎥 Command - .fzmovie
-*│*  🛠️ Usage - Fzmovie movies
-*│*  🎥 Command - .bilibili
-*│*  🛠️ Usage - Bilibili videos
-*│*  🎥 Command - .animegg
-*│*  🛠️ Usage - Animegg anime
-*│*  🎥 Command - .anikoto
-*│*  🛠️ Usage - Anikoto anime
-*│*  🎥 Command - .9jarocks
-*│*  🛠️ Usage - 9jarocks movies
-*│*  🎥 Command - .moviesublk
-*│*  🛠️ Usage - MovieSub.lk movies
-*╰────────────●➤*
+🍿 *REPLY THE NUMBER BELOW* 🔢
 
+🎬 01 |❯❯ 🎥 MOVIE MENU
+⚙️ 02 |❯❯ 🛠 MOVIE ADMIN MENU
+🔄 03 |❯❯ 🎞️ CONVERT MENU
+🔧 04 |❯❯ 🛠️ TOOLS MENU
+
+🌐 *Web:* sandes-md.zone.id
+📂 *Github:* https://github.com/teach-sandes/SANDES-MD-V3-NEW
 
 *⏤ ͟͞ ❮❮ SANDES MOVIE MD BY MR.SANDES ツ ❯❯ ⏤ ヤ*`
 
         const menuBuffer = await (async () => {
             try {
-                const res = await axios.get("https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png", { responseType: "arraybuffer" })
+                const res = await axios.get("https://database.ominisave.store/image/OMINISAVE_1797106811504_VRQJUD.png", { responseType: "arraybuffer" })
                 return await sharp(res.data)
                     .resize(2560, 1440, {
                         fit: "cover",
@@ -236,13 +201,13 @@ async (conn, mek, m, { from, pushname }) => {
                     })
                     .toBuffer()
             } catch (e) {
-                console.log("Menu image resize error:", e)
+                console.log("🎬 [MENU IMAGE] Resize error:", e)
                 return null
             }
         })()
 
         const sentMenu = await conn.sendMessage(from, {
-            image: menuBuffer ? menuBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png" },
+            image: menuBuffer ? menuBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1797106811504_VRQJUD.png" },
             caption: menuText,
             headerType: 4
         }, { quoted: mek })
@@ -260,19 +225,19 @@ async (conn, mek, m, { from, pushname }) => {
                 const fromUser = msg.key.remoteJid
                 const menuImageBuffer = menuBuffer
 
-                await conn.sendMessage(fromUser, { react: { text: "☢", key: msg.key } })
+                await conn.sendMessage(fromUser, { react: { text: "🎬", key: msg.key } })
                 await conn.sendPresenceUpdate('composing', fromUser)
 
-                const IMG = menuImageBuffer ? menuImageBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1798707790710_C5883F_file.png" }
+                const IMG = menuImageBuffer ? menuImageBuffer : { url: "https://database.ominisave.store/image/OMINISAVE_1797106811504_VRQJUD.png" }
 
                 if (text === "1" || text === "01") {
                     return conn.sendMessage(fromUser, {
                         image: IMG,
                         caption: `
-*╭────「 🎬 MOVIE MENU 」*
+*╭────「 🎥 MOVIE MENU 」*
 *│* ◈ \`RAM USAGE\` : *${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)}MB / ${(os.totalmem() / 1024 / 1024).toFixed(2)}MB*
 *│* ◈ \`USER\` : *${pushname}*
-*│* ◈ \`TOTAL\` : *09 CMD*
+*│* ◈ \`TOTAL\` : *19 CMD*
 *╰─────────────●➤*
 
 *╭────────────────────●➤*
@@ -320,12 +285,147 @@ async (conn, mek, m, { from, pushname }) => {
                     }, { quoted: msg })
                 }
 
+                if (text === "2" || text === "02") {
+                    return conn.sendMessage(fromUser, {
+                        image: IMG,
+                        caption: `
+*╭────「 ⚙️ MOVIE ADMIN MENU 」*
+*│* ◈ \`RAM USAGE\` : *${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)}MB / ${(os.totalmem() / 1024 / 1024).toFixed(2)}MB*
+*│* ◈ \`USER\` : *${pushname}*
+*│* ◈ \`TOTAL\` : *08 CMD*
+*╰─────────────●➤*
+
+*╭────────────────────●➤*
+*│*  🎬 Command - .apply
+*│*  🛠️ Usage - Join movie groups from invite links
+*│*  🎥 Command - .setmvjids
+*│*  🛠️ Usage - Set send/series/request JIDs
+*│*  🟢 Command - .mvon
+*│*  🛠️ Usage - Turn movie system ON
+*│*  🔴 Command - .mvoff
+*│*  🛠️ Usage - Turn movie system OFF
+*│*  👋 Command - .mvwelcome
+*│*  🛠️ Usage - Send movie group welcome message
+*│*  ⏰ Command - .mvtime
+*│*  🛠️ Usage - Set auto open/close time
+*│*  🗑 Command - .removejid
+*│*  🛠️ Usage - Remove saved movie JIDs
+*│*  ⚙️ Command - .mvsettings
+*│*  🛠️ Usage - Open movie bot settings panel
+*╰────────────●➤*
+
+*⏤ ͟͞ ❮❮ SANDES MOVIE MD BY MR.SANDES ツ ❯❯ ⏤ ヤ*`
+                    }, { quoted: msg })
+                }
+
+                if (text === "3" || text === "03") {
+                    return conn.sendMessage(fromUser, {
+                        image: IMG,
+                        caption: `
+*╭────「 🎞️ CONVERT MENU 」*
+*│* ◈ \`RAM USAGE\` : *${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)}MB / ${(os.totalmem() / 1024 / 1024).toFixed(2)}MB*
+*│* ◈ \`USER\` : *${pushname}*
+*│* ◈ \`TOTAL\` : *25 CMD*
+*╰─────────────●➤*
+
+*╭────────────────────●➤*
+*│*  🎤 Command - .toptt
+*│*  🛠️ Usage - Convert to voice note
+*│*  🎵 Command - .tomp3
+*│*  🛠️ Usage - Convert to MP3
+*│*  🎬 Command - .tomp4
+*│*  🛠️ Usage - Convert to normal video
+*│*  🖼️ Command - .toimage
+*│*  🛠️ Usage - Sticker to image
+*│*  ✨ Command - .sticker
+*│*  🛠️ Usage - Image or GIF to sticker
+*│*  🏷️ Command - .take
+*│*  🛠️ Usage - Change sticker pack & author
+*│*  🔊 Command - .bass
+*│*  🛠️ Usage - Apply bass boost to audio
+*│*  🎞️ Command - .togif
+*│*  🛠️ Usage - Convert video/sticker to GIF
+*│*  🔇 Command - .mute
+*│*  🛠️ Usage - Remove audio from video
+*│*  🖼️ Command - .setthumb
+*│*  🛠️ Usage - Attach thumbnail to document
+*│*  📄 Command - .todoc
+*│*  🛠️ Usage - Convert any media to document
+*│*  ⚙️ Command - .runfile
+*│*  🛠️ Usage - Run commands inside a document
+*│*  ✨ Command - .audiosticker
+*│*  🛠️ Usage - Make audio sticker from video
+*│*  🔊 Command - .toaudio
+*│*  🛠️ Usage - Extract audio from video
+*│*  ⏪ Command - .reverse
+*│*  🛠️ Usage - Reverse audio or video
+*│*  ⏩ Command - .speed
+*│*  🛠️ Usage - Change audio speed
+*│*  ✂️ Command - .trim
+*│*  🛠️ Usage - Trim audio/video
+*│*  🔊 Command - .volume
+*│*  🛠️ Usage - Change audio volume
+*│*  ⭕ Command - .circle
+*│*  🛠️ Usage - Make circular image
+*│*  🪄 Command - .crop
+*│*  🛠️ Usage - Crop video/image to square
+*│*  🖼️ Command - .audioimage
+*│*  🛠️ Usage - Image + Audio → Video
+*│*  📕 Command - .topdf
+*│*  🛠️ Usage - Convert image to PDF
+*╰────────────●➤*
+
+*⏤ ͟͞ ❮❮ SANDES MOVIE MD BY MR.SANDES ツ ❯❯ ⏤ ヤ*`
+                    }, { quoted: msg })
+                }
+
+                if (text === "4" || text === "04") {
+                    return conn.sendMessage(fromUser, {
+                        image: IMG,
+                        caption: `
+*╭────「 🛠️ TOOLS MENU 」*
+*│* ◈ \`RAM USAGE\` : *${(process.memoryUsage().heapUsed / 1024 / 1024).toFixed(2)}MB / ${(os.totalmem() / 1024 / 1024).toFixed(2)}MB*
+*│* ◈ \`USER\` : *${pushname}*
+*│* ◈ \`TOTAL\` : *14 CMD*
+*╰─────────────●➤*
+
+*╭────────────────────●➤*
+*│*  🌐 Command - .urldl
+*│*  🛠️ Usage - Download media from URL
+*│*  📸 Command - .ssweb
+*│*  🛠️ Usage - Screenshot a website
+*│*  🔗 Command - .tourl
+*│*  🛠️ Usage - Upload media and get URL
+*│*  🔐 Command - .base64
+*│*  🛠️ Usage - Encode/decode base64
+*│*  🧮 Command - .hash
+*│*  🛠️ Usage - Hash text or file
+*│*  ➗ Command - .calc
+*│*  🛠️ Usage - Calculate math expression
+*│*  🔗 Command - .shorturl
+*│*  🛠️ Usage - Shorten a URL
+*│*  📱 Command - .qr
+*│*  🛠️ Usage - Make QR code from text/URL
+*│*  🌍 Command - .trt
+*│*  🛠️ Usage - Translate text
+*│*  🌐 Command - .ipinfo
+*│*  🛠️ Usage - IP address info
+*│*  ⚡ Command - .ping2
+*│*  🛠️ Usage - Bot response time
+*│*  🔍 Command - .stickerinfo
+*│*  🛠️ Usage - Read sticker pack metadata
+*╰────────────●➤*
+
+*⏤ ͟͞ ❮❮ SANDES MOVIE MD BY MR.SANDES ツ ❯❯ ⏤ ヤ*`
+                    }, { quoted: msg })
+                }
+
                 await conn.sendMessage(fromUser, {
-                    text: "*Oops ❗ Invalid option! Reply only 01*"
+                    text: "*🎬 Oops ❗ Invalid scene! Reply only 01 - 04*"
                 }, { quoted: msg })
 
             } catch (err) {
-                console.log("Number reply error:", err)
+                console.log("🎬 [REPLY ERROR]", err)
             }
         }
 
@@ -336,6 +436,6 @@ async (conn, mek, m, { from, pushname }) => {
         }, 300000)
 
     } catch (e) {
-        console.log(e)
+        console.log("🎬 [MENU ERROR]", e)
     }
 })
